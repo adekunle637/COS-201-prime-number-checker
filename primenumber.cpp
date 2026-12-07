@@ -1,11 +1,19 @@
-std::cout << "Enter an integer: ";
-std::cin >> n;
+#include <iostream>
+using namespace std;
 
-if (n <= 1) {
+int main() {
+int num;
+bool isPrime = true;
+
+cout << "Enter a number: ";
+cin >> num;
+
+if (num <= 1) {
     isPrime = false;
-} else {
-    for (int i = 2; i * i <= n; i++) {
-        if (n % i == 0) {
+} 
+else {
+    for (int i = 2; i <= num / i; i++) {
+        if (num % i == 0) {
             isPrime = false;
             break;
         }
@@ -13,9 +21,10 @@ if (n <= 1) {
 }
 
 if (isPrime) {
-    std::cout << n << " is a prime number." << std::endl;
-} else {
-    std::cout << n << " is not a prime number." << std::endl;
+    cout << num << " is a prime number." << endl;
+} 
+else {
+    cout << num << " is not a prime number." << endl;
 }
 
 return 0;
