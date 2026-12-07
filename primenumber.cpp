@@ -2,30 +2,27 @@
 using namespace std;
 
 int main() {
-int num;
-bool isPrime = true;
+    int num;
 
-cout << "Enter a number: ";
-cin >> num;
+    cout << "Enter a number: ";
+    if (!(cin >> num)) {
+        cout << "Invalid input." << endl;
+        return 1;
+    }
 
-if (num <= 1) {
-isPrime = false;
-}
-else {
-for (int i = 2; i <= num / i; i++) {
-if (num % i == 0) {
-isPrime = false;
-break;
-}
-}
-}
+    bool isPrime = num > 1;
 
-if (isPrime) {
-cout << num << " is a prime number." << endl;
-}
-else {
-cout << num << " is not a prime number." << endl;
-}
+    for (int i = 2; isPrime && i <= num / i; ++i) {
+        if (num % i == 0) {
+            isPrime = false;
+        }
+    }
 
-return 0;
+    if (isPrime) {
+        cout << num << " is a prime number." << endl;
+    } else {
+        cout << num << " is not a prime number." << endl;
+    }
+
+    return 0;
 }
